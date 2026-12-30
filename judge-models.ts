@@ -11,6 +11,13 @@ const PROVIDER_NAME = "OpenCode Go";
 /** How long one judge may take, finding its model included: a stalled response ends in review instead of never. */
 export const JUDGE_MS = 120_000;
 
+/**
+ * Names the judges' requests in the local usage log, apart from the session's own. Pi Roam reads it from fork version
+ * 1.12.0.2 on; an older one ignores it. Kept as a value of its own because the types of an older one don't know the
+ * option and would refuse it written into a call.
+ */
+const LOGGED = { usageLabel: "pi-roam-triage" };
+
 /** The judges' models by id; a call throws when the session's agents may not use the model. */
 export type JudgeModels = {
 	classify(id: string, context: Parameters<Models["classify"]>[1]): ReturnType<Models["classify"]>;
@@ -39,6 +46,7 @@ export function judgeModels(
 			const ctx = withAbortSignal(signal, BACKGROUND_CONTEXT);
 			const offer = offered(await access().list("classifier", undefined, ctx), id);
 			return models.classify(await access().model(offer.provider, offer.model, "classifier", ctx), context, {
+				...LOGGED,
 				signal,
 			});
 		},
@@ -47,7 +55,7 @@ export function judgeModels(
 			const ctx = withAbortSignal(signal, BACKGROUND_CONTEXT);
 			const offer = await offeredChat(chat, id, ctx);
 			const model = await access().chat(offer.provider, offer.model, ctx);
-			return models.completeSimple(model, context, { ...options, signal });
+			return models.completeSimple(model, context, { ...options, ...LOGGED, signal });
 		},
 	};
 }

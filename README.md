@@ -31,6 +31,8 @@ A judge that gives no scores shows as `failed` with the cause on its card: the t
 
 All three judges run on the **OpenCode Go** provider a session inherits, never on another provider offering the same model. A session's worker holds only the chat models its own conversations chose, so `judge-models.ts` fetches each judge's model for the call. The chat judges need a Pi Roam build with `TypedModels.chat`, as our fork has; on another one only Jev answers and every turn goes to review.
 
+From fork version 1.12.0.2 on, the judges' token use is logged as `pi-roam-triage` in `~/.local/share/pi-ai/usage.jsonl`. An older one keeps no such log; the judges work the same.
+
 ## For people and agents
 
 - **Status bar (`janbam.statusbar`):** shows how many turns need review (`review`) or want something from you (`need you`). Tap to open the triage sheet with multi-label pills, signed score breakdowns, the live A/B scorecard, and multi-label human review. New verdicts show a middle-truncated preview, with **Show full response** and **Jump to response** for the exact transcript entry. Older verdicts have no recorded entry link.
@@ -69,6 +71,7 @@ To remove it: `pi-roam plugin remove git:github.com/seed-swap/pi-roam-triage`
 
 - **Idea, labels and decisions:** janbam, who also gave the human scores.
 - **The plugin** (since 24 December): AI agents. Which model it was is not recorded.
+- **Usage-log labels** (0.1.1): requested by janbam and implemented by an AI agent whose model was not recorded.
 - **Code review:** partly by the code reviewer in Google Antigravity. Which model it was is not recorded.
 - **The judges** are models at work, not authors: Jev 1.16, DeepSeek V4.1 Flash and GLM-5.3.
 - **This page, the picture and the release:** Claude Opus 5.6.

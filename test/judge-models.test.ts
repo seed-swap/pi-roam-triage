@@ -11,7 +11,7 @@ import { judgeModels } from "../judge-models.ts";
 /** The judges' models in a session offered `rows`: what was fetched, and the options each request got. */
 function world(rows: readonly { provider: string; providerName: string; models: { model: string }[] }[]) {
 	const fetched: string[] = [];
-	const sent: { signal?: AbortSignal }[] = [];
+	const sent: { signal?: AbortSignal; usageLabel?: string }[] = [];
 	const fetch = async (provider: string, model: string) => {
 		fetched.push(`${provider}/${model}`);
 		return { id: model };
@@ -42,6 +42,11 @@ it("takes a model from OpenCode Go though another provider offers the same id fi
 	await judges.classify("judge", { state: {}, questions: {} });
 	assert.deepEqual(fetched, ["go/judge", "go/judge"]);
 	assert.ok(sent.every(({ signal }) => signal instanceof AbortSignal));
+	// Both kinds of call are told apart from the session's own in the usage log.
+	assert.deepEqual(
+		sent.map(({ usageLabel }) => usageLabel),
+		["pi-roam-triage", "pi-roam-triage"],
+	);
 });
 
 it("sends an answer nowhere when OpenCode Go doesn't offer the model", async () => {

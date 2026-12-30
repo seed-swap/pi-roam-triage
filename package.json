@@ -1,6 +1,6 @@
 {
 	"name": "janbam-triage",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Classifies every finished turn with Jev 1.16 and DeepSeek V4.1 Flash side by side, tie-breaks disagreements with GLM-5.3, and escalates unknowns to human eyes.",
 	"keywords": [
 		"pi-roam-plugin"

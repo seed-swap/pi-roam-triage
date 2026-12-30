@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1]
+
+- The judges' requests are named `pi-roam-triage` in the local usage log, apart from the session's own. This needs fork version 1.12.0.2; on 1.12.0.1 the judges work as before and nothing is logged.
+
 ## [0.1.0]
 
 - First public release, an early alpha, under the Seed Swap Licence 1.0.
