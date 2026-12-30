@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "janbam.triage",
+	"version": "0.1.0",
+	"title": "Turn Triage",
+	"description": "Classifies every finished turn with Jev 1.16 and DeepSeek V4.1 Flash side by side, tie-breaks disagreements with GLM-5.3, and escalates unknowns to human eyes.",
+	"icon": "inbox",
+	"requires": ["janbam.statusbar", "pi.harness", "pi.providers", "pi.sessions"]
+}

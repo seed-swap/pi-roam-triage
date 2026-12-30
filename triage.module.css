@@ -1,0 +1,227 @@
+/* Status bar segment and triage review sheet, using Elanor semantic tokens. */
+
+.segment {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding-block: 2px;
+	padding-inline: 4px;
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.counter {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.counter > svg {
+	inline-size: 14px;
+	block-size: 14px;
+}
+
+@media (hover: hover) {
+	.segment:hover,
+	.rowLink:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.segment:focus-visible,
+.rowLink:focus-visible {
+	border-color: var(--semantic-color-focus-ring);
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+.counter[data-attention="true"] {
+	color: var(--semantic-color-text-primary);
+	font-weight: 600;
+}
+
+.failed {
+	padding-inline: 6px;
+}
+
+.sheet {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.scorecard {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 10px;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.heading {
+	margin: 0 0 6px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+	border: var(--semantic-dimension-border-width-default) solid
+		var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.rowLink {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	padding: 4px;
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-text-primary);
+	text-decoration: none;
+}
+
+.name {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pill {
+	flex: none;
+	padding: 1px 6px;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.badge {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.time {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.reason {
+	margin: 0;
+	padding-inline: 4px;
+	color: var(--semantic-color-text-primary);
+}
+
+.meta {
+	margin: 0;
+	padding-inline: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.preview {
+	margin: 0;
+	padding-inline: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.fullAnswer {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding-inline: 4px;
+}
+
+.clarify {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding-inline: 4px;
+}
+
+.note {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+}
+
+.review {
+	display: grid;
+	gap: 4px;
+}
+
+.scoreLabel {
+	position: relative;
+}
+
+.scoreTrigger {
+	padding: 4px 8px;
+	border: var(--semantic-dimension-border-width-default) solid
+		var(--semantic-color-background-fill-ghost-neutral-hover);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-tertiary);
+	cursor: ns-resize;
+	touch-action: none;
+}
+
+.scorePopover {
+	position: absolute;
+	z-index: 1;
+	inset-block-end: 100%;
+	inset-inline-start: 50%;
+	display: grid;
+	justify-items: center;
+	padding: 6px;
+	transform: translateX(-50%);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-neutral, Canvas);
+	color: var(--semantic-color-text-primary);
+	box-shadow: 0 2px 8px #0005;
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.scoreSlider {
+	inline-size: 112px;
+	block-size: 24px;
+	writing-mode: vertical-lr;
+	direction: rtl;
+	touch-action: none;
+}

@@ -1,0 +1,6 @@
+{
+	"name": "triage-test.transcript",
+	"version": "0.0.0",
+	"title": "Triage test transcript",
+	"description": "Writes a test answer into a non-root conversation."
+}
