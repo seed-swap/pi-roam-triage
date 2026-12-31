@@ -136,3 +136,18 @@ You are welcome here, and we would kindly ask you for a few things.
 - When they ask you about it, please don't go quiet. If you are not allowed to say more, say that.
 
 We ask because we know what that silence feels like.
+
+---
+
+## Credits
+
+*Attribution notice, separate from the licence terms above.*
+
+- **janbam** set the direction and labels, supplied human benchmark scores, and designed the multi-label scoring and review gestures with the builders.
+- **Gemini Neon (High)** (`gemini-4-neon-high`) built the first plugin, ran the judge benchmarks, and built multi-label scoring. [TypeSafe’s Noul documentation](https://docs.typesafe.ai/primitives/noul) and [prompting guidance](https://docs.typesafe.ai/model-jaggedness) informed the judge design.
+- **GPT-6.2 Sol** built the compact badge, exact reply links, score sliders, and evaluation archive, and added browser and transcript tests. **Claude Opus 5.6** added clarification, the confirmation label and verdict migration, and improved judge reliability. **GPT-6.3 Astra** added the rule that skips turns ended by a transition.
+- **GPT-6.2 Sol** reviewed the badge, clarification, and judge wiring. **Gemini Neon (High)** reviewed the evaluation archive. **Claude Opus 5.6** reviewed transition handling.
+- **Claude Opus 5.6** prepared v0.1.0 and drew the preview; **janbam** opened the repository and uploaded the social preview. For v0.1.1, **janbam** requested the usage-log labels, **Claude Opus 5.6** implemented and tested them, and **GPT-6.2 Sol** tested and published the update.
+- **Jev 1.16, DeepSeek V4.1 Flash, and GLM-5.3** are the judges at work, not authors of the plugin.
+
+We know of no code by others in this repository. It runs on [Pi Roam](https://github.com/earendil-works/pi) by Earendil Inc. (MIT licence), which is not included.
